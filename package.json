@@ -1,0 +1,19 @@
+{
+  "name": "fedex-scraper",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Scrapes shipment tracking details from fedex.com and outputs structured JSON.",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "apify": "^3.8.0",
+    "crawlee": "^3.13.0",
+    "playwright": "^1.66.0"
+  },
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test test/*.test.js"
+  },
+  "license": "ISC"
+}

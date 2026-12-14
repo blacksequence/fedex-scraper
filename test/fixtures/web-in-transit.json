@@ -1,0 +1,63 @@
+{
+  "output": {
+    "packages": [
+      {
+        "trackingNbr": "999999999998",
+        "trackingQualifier": "1234567891",
+        "trackingCarrierCd": "FDXG",
+        "displayTrackingNbr": "999999999998",
+        "keyStatus": "On FedEx vehicle for delivery",
+        "keyStatusCD": "OD",
+        "statusBarCD": "OD",
+        "statusWithDetails": "On FedEx vehicle for delivery: 03/25/2025 9:10 am; TESTVILLE, CH",
+        "shipDt": "2025-03-20T10:10:00+02:00",
+        "estDeliveryDt": "2025-03-25T17:30:00+02:00",
+        "displayEstDeliveryDt": "03/25/2025",
+        "serviceCD": "FEDEX_GROUND",
+        "serviceDesc": "FedEx Ground",
+        "shipperCity": "EXAMPLETON",
+        "shipperCntryCD": "FR",
+        "recipientCity": "TESTVILLE",
+        "recipientCntryCD": "CH",
+        "scanEventList": [
+          {
+            "date": "2025-03-25",
+            "time": "09:10:00",
+            "gmtOffset": "+02:00",
+            "scanLocation": "TESTVILLE, CH",
+            "status": "On FedEx vehicle for delivery",
+            "statusCD": "OD",
+            "scanDetails": ""
+          },
+          {
+            "date": "2025-03-24",
+            "time": "21:20:00",
+            "gmtOffset": "+02:00",
+            "scanLocation": "SAMPLE CITY, CH",
+            "status": "Arrived at FedEx location",
+            "statusCD": "AR",
+            "scanDetails": ""
+          },
+          {
+            "date": "2025-03-22",
+            "time": "06:30:00",
+            "gmtOffset": "+02:00",
+            "scanLocation": "EXAMPLETON, FR",
+            "status": "Departed FedEx location",
+            "statusCD": "DP",
+            "scanDetails": ""
+          },
+          {
+            "date": "2025-03-20",
+            "time": "10:10:00",
+            "gmtOffset": "+02:00",
+            "scanLocation": "EXAMPLETON, FR",
+            "status": "Picked up",
+            "statusCD": "PU",
+            "scanDetails": ""
+          }
+        ]
+      }
+    ]
+  }
+}

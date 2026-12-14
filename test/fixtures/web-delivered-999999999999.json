@@ -1,0 +1,112 @@
+{
+  "output": {
+    "packages": [
+      {
+        "trackingNbr": "999999999999",
+        "trackingQualifier": "1234567890~999999999999~FX",
+        "trackingCarrierCd": "FDXG",
+        "displayTrackingNbr": "999999999999",
+        "keyStatus": "Delivered",
+        "keyStatusCD": "DL",
+        "statusBarCD": "DL",
+        "statusWithDetails": "Delivered: 03/15/2025 2:20 pm Signed for by: JANE DOE; Riverton, MO",
+        "receivedByNm": "JANE DOE",
+        "shipDt": "2025-03-10T09:30:00-05:00",
+        "displayShipDt": "03/10/2025",
+        "actDeliveryDt": "2025-03-15T14:20:00-05:00",
+        "displayActDeliveryDt": "03/15/2025",
+        "displayActDeliveryTm": "2:20 pm",
+        "estDeliveryDt": "",
+        "serviceCD": "FEDEX_GROUND",
+        "serviceDesc": "FedEx Ground",
+        "shipperCity": "Springfield",
+        "shipperCntryCD": "US",
+        "recipientCity": "Riverton",
+        "recipientCntryCD": "US",
+        "scanEventList": [
+          {
+            "date": "2025-03-15",
+            "time": "14:20:00",
+            "gmtOffset": "-05:00",
+            "scanLocation": "Riverton, MO",
+            "status": "Delivered",
+            "statusCD": "DL",
+            "scanDetails": "Signed for by: JANE DOE"
+          },
+          {
+            "date": "2025-03-15",
+            "time": "10:45:00",
+            "gmtOffset": "-05:00",
+            "scanLocation": "Riverton, MO",
+            "status": "On FedEx vehicle for delivery",
+            "statusCD": "OD",
+            "scanDetails": ""
+          },
+          {
+            "date": "2025-03-14",
+            "time": "16:10:00",
+            "gmtOffset": "-05:00",
+            "scanLocation": "Riverton, MO",
+            "status": "At local FedEx facility",
+            "statusCD": "AR",
+            "scanDetails": ""
+          },
+          {
+            "date": "2025-03-14",
+            "time": "05:45:00",
+            "gmtOffset": "-05:00",
+            "scanLocation": "Sacramento, CA",
+            "status": "On the way",
+            "statusCD": "IT",
+            "scanDetails": ""
+          },
+          {
+            "date": "2025-03-13",
+            "time": "22:40:00",
+            "gmtOffset": "-05:00",
+            "scanLocation": "Reno, NV",
+            "status": "Departed FedEx hub",
+            "statusCD": "DP",
+            "scanDetails": ""
+          },
+          {
+            "date": "2025-03-13",
+            "time": "15:05:00",
+            "gmtOffset": "-05:00",
+            "scanLocation": "Reno, NV",
+            "status": "Arrived at FedEx hub",
+            "statusCD": "AR",
+            "scanDetails": ""
+          },
+          {
+            "date": "2025-03-12",
+            "time": "20:30:00",
+            "gmtOffset": "-05:00",
+            "scanLocation": "Springfield, IL",
+            "status": "Left FedEx origin facility",
+            "statusCD": "DP",
+            "scanDetails": ""
+          },
+          {
+            "date": "2025-03-12",
+            "time": "10:15:00",
+            "gmtOffset": "-05:00",
+            "scanLocation": "Springfield, IL",
+            "status": "Picked up",
+            "statusCD": "PU",
+            "scanDetails": ""
+          },
+          {
+            "date": "2025-03-10",
+            "time": "09:30:00",
+            "gmtOffset": "-05:00",
+            "scanLocation": "",
+            "status": "Shipment information sent to FedEx",
+            "statusCD": "OC",
+            "scanDetails": ""
+          }
+        ]
+      }
+    ]
+  }
+}

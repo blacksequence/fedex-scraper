@@ -1,0 +1,184 @@
+{
+  "actorSpecification": 1,
+  "title": "FedEx Tracking Results",
+  "description": "Shipment tracking details scraped from fedex.com. One item per tracking number, including a human-readable Markdown rendering and scan history when available.",
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "trackingNumber": {
+        "type": ["string", "null"],
+        "title": "Tracking Number",
+        "description": "FedEx tracking number as shown on the tracking page",
+        "example": "999999999999"
+      },
+      "trackingQualifier": {
+        "type": ["string", "null"],
+        "title": "Tracking Qualifier",
+        "description": "Opaque FedEx qualifier used to disambiguate reused tracking numbers",
+        "example": "1234567890~999999999999~FX"
+      },
+      "carrierCode": {
+        "type": ["string", "null"],
+        "title": "Carrier Code",
+        "description": "FedEx operating company code reported by the tracking API",
+        "example": "FDXG"
+      },
+      "status": {
+        "type": ["string", "null"],
+        "title": "Status",
+        "description": "Current shipment status",
+        "example": "Delivered"
+      },
+      "statusCode": {
+        "type": ["string", "null"],
+        "title": "Status Code",
+        "description": "FedEx key status code",
+        "example": "DL"
+      },
+      "statusDetails": {
+        "type": ["string", "null"],
+        "title": "Status Details",
+        "description": "Full status line with delivery context and signatory when available"
+      },
+      "service": {
+        "type": ["string", "null"],
+        "title": "Service",
+        "description": "FedEx service name",
+        "example": "FedEx Ground"
+      },
+      "serviceCode": {
+        "type": ["string", "null"],
+        "title": "Service Code",
+        "description": "FedEx service code"
+      },
+      "shippingDate": {
+        "type": ["string", "null"],
+        "title": "Shipping Date",
+        "description": "Ship date or timestamp reported by FedEx"
+      },
+      "estimatedDeliveryDate": {
+        "type": ["string", "null"],
+        "title": "Estimated Delivery Date",
+        "description": "Estimated delivery date or timestamp when shown"
+      },
+      "actualDeliveryDate": {
+        "type": ["string", "null"],
+        "title": "Actual Delivery Date",
+        "description": "Actual delivery date or timestamp when delivered"
+      },
+      "deliveryTime": {
+        "type": ["string", "null"],
+        "title": "Delivery Time",
+        "description": "Displayed delivery time when available"
+      },
+      "signedBy": {
+        "type": ["string", "null"],
+        "title": "Signed By",
+        "description": "Name recorded as receiving or signing for the shipment"
+      },
+      "origin": {
+        "type": ["object", "null"],
+        "title": "Origin",
+        "description": "Origin city, state/province, and country code when available",
+        "example": { "city": "Springfield", "state": "IL", "countryCode": "US" }
+      },
+      "destination": {
+        "type": ["object", "null"],
+        "title": "Destination",
+        "description": "Destination city, state/province, and country code when available",
+        "example": { "city": "Riverton", "state": "MO", "countryCode": "US" }
+      },
+      "weight": {
+        "type": ["string", "null"],
+        "title": "Weight",
+        "description": "Shipment weight in kilograms as reported by FedEx"
+      },
+      "dimensions": {
+        "type": ["string", "null"],
+        "title": "Dimensions",
+        "description": "Package dimensions as reported by FedEx"
+      },
+      "signatureProofOfDeliveryAvailable": {
+        "type": "boolean",
+        "title": "Signature Proof of Delivery Available",
+        "description": "Whether FedEx reports a signature proof of delivery for the shipment"
+      },
+      "movements": {
+        "type": "array",
+        "title": "Movements",
+        "description": "Tracking history entries, newest first, with date, time, offset, timestamp, description, details, status code, and location",
+        "items": { "type": "object" }
+      },
+      "partial": {
+        "type": "boolean",
+        "title": "Partial",
+        "description": "True when only a summary was available from the reader fallback"
+      },
+      "source": {
+        "type": "string",
+        "title": "Source",
+        "description": "fedex-web-api or jina-reader-fallback"
+      },
+      "markdown": {
+        "type": "string",
+        "title": "Markdown",
+        "description": "Human-readable Markdown rendering of the record (present when markdownOutput is true)"
+      },
+      "sourceUrl": {
+        "type": "string",
+        "title": "Source URL",
+        "description": "Tracking page URL the record was scraped from",
+        "example": "https://www.fedex.com/fedextrack/?trknbr=999999999999"
+      },
+      "scrapedAt": {
+        "type": "string",
+        "title": "Scraped At",
+        "description": "ISO 8601 timestamp of extraction"
+      },
+      "error": {
+        "type": "string",
+        "title": "Error",
+        "description": "Set to not_found, authentication_required, challenge, or request_failed when no tracking record could be produced"
+      },
+      "errorDetails": {
+        "type": "string",
+        "title": "Error Details",
+        "description": "Additional context for challenge or request_failed errors"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "description": "One row per tracking number with status, signatory, origin, destination, and timestamps.",
+      "transformation": {
+        "fields": [
+          "trackingNumber",
+          "status",
+          "statusCode",
+          "signedBy",
+          "service",
+          "source",
+          "error",
+          "scrapedAt",
+          "sourceUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "trackingNumber": { "label": "Tracking Number", "format": "text" },
+          "status": { "label": "Status", "format": "text" },
+          "statusCode": { "label": "Code", "format": "text" },
+          "signedBy": { "label": "Signed By", "format": "text" },
+          "service": { "label": "Service", "format": "text" },
+          "source": { "label": "Source", "format": "text" },
+          "error": { "label": "Error", "format": "text" },
+          "scrapedAt": { "label": "Scraped At", "format": "date" },
+          "sourceUrl": { "label": "Source URL", "format": "link" }
+        }
+      }
+    }
+  }
+}
