@@ -121,8 +121,9 @@ the reader fallback summary parser.
 
 ## Run on Apify
 
-Push this repository to Apify (or use `apify push`). The `Dockerfile` and
-`.actor/` configuration are already set up; input takes `trackingNumbers`.
+Connect this repository through Apify's native Git app to deploy. The
+`Dockerfile` and `.actor/` configuration are already set up; input takes
+`trackingNumbers`.
 
 ## Limitations
 
