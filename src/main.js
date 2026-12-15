@@ -1,5 +1,5 @@
 import { Actor, log } from 'apify';
-import { PlaywrightCrawler } from 'crawlee';
+import { PlaywrightCrawler, playwrightBrowserPool } from 'crawlee';
 
 import { captureTrackingResponse } from './capture.js';
 import { extractTrackingFromApiResponse } from './extract.js';
@@ -68,9 +68,9 @@ const buildItem = (data, request, source) => {
 
 const crawler = new PlaywrightCrawler({
     proxyConfiguration,
-    headless: true,
-    browserPoolOptions: {
+    browserPool: playwrightBrowserPool({
         useFingerprints: false,
+        headless: true,
         postPageCreateHooks: [async (page) => {
             await page.setExtraHTTPHeaders({ 'Accept-Language': locale });
             await page.addInitScript((lang) => {
@@ -78,14 +78,14 @@ const crawler = new PlaywrightCrawler({
                 Object.defineProperty(navigator, 'languages', { get: () => [lang] });
             }, locale);
         }],
-    },
-    launchContext: {
-        launchOptions: {
-            ...(browserChannel ? { channel: browserChannel } : {}),
-            args: [`--lang=${locale}`, '--disable-blink-features=AutomationControlled', '--no-sandbox'],
+        launchContext: {
+            launchOptions: {
+                ...(browserChannel ? { channel: browserChannel } : {}),
+                args: [`--lang=${locale}`, '--disable-blink-features=AutomationControlled', '--no-sandbox'],
+            },
+            userAgent: USER_AGENT,
         },
-        userAgent: USER_AGENT,
-    },
+    }),
     maxRequestsPerCrawl: trackingNumbers.length,
     maxRequestRetries: readerFallback ? 1 : 0,
     navigationTimeoutSecs: 120,
